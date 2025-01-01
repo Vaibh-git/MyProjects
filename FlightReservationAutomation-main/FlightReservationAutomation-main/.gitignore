@@ -1,0 +1,6 @@
+/target/
+/.idea/
+/logs/
+/rerun/
+/src/main/java/TestConfigs/Cucumber.yaml
+/ExtentReports/
