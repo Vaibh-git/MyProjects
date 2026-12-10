@@ -57,6 +57,8 @@ def test_settings_require_complete_https_configuration(monkeypatch):
     monkeypatch.setenv("TESTPULSE_JENKINS_API_TOKEN", "token")
     with pytest.raises(JenkinsIntegrationError, match="HTTPS"):
         JenkinsSettings.from_env()
+    monkeypatch.setenv("TESTPULSE_JENKINS_URL", "http://localhost:8081")
+    assert JenkinsSettings.from_env().base_url == "http://localhost:8081"
 
 
 def test_settings_reject_embedded_credentials_and_traversal():

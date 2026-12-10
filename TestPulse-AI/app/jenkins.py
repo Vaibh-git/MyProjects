@@ -5,6 +5,7 @@ from __future__ import annotations
 import base64
 import json
 import os
+import ipaddress
 from dataclasses import dataclass
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote, urlparse
@@ -38,9 +39,10 @@ class JenkinsSettings:
                 "Configure TESTPULSE_JENKINS_URL, TESTPULSE_JENKINS_JOB, TESTPULSE_JENKINS_USER, and TESTPULSE_JENKINS_API_TOKEN."
             )
         parsed = urlparse(values[0])
-        if (parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password
+        local_http = parsed.scheme == "http" and _is_loopback_host(parsed.hostname)
+        if ((parsed.scheme != "https" and not local_http) or not parsed.hostname or parsed.username or parsed.password
                 or parsed.query or parsed.fragment):
-            raise JenkinsIntegrationError("Jenkins URL must be an HTTPS server URL without embedded credentials or query parameters.")
+            raise JenkinsIntegrationError("Jenkins URL must use HTTPS, except HTTP on localhost/loopback, and must not embed credentials or query parameters.")
         parts = values[1].split("/")
         if any(part in {"", ".", ".."} for part in parts):
             raise JenkinsIntegrationError("Jenkins job path must be a job name or slash-separated folder/job path.")
@@ -145,6 +147,15 @@ class _SameOriginRedirects(HTTPRedirectHandler):
         if (parsed.scheme, parsed.hostname, parsed.port) != self.origin or parsed.username or parsed.password:
             raise JenkinsIntegrationError("Jenkins redirected outside its configured origin; request stopped.")
         return super().redirect_request(request, response, code, message, headers, new_url)
+
+
+def _is_loopback_host(host: str | None) -> bool:
+    if host == "localhost":
+        return True
+    try:
+        return ipaddress.ip_address(host or "").is_loopback
+    except ValueError:
+        return False
 
 
 def _safe_same_origin_url(origin: str, url: str) -> str:

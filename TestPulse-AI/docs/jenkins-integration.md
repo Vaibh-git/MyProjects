@@ -28,7 +28,7 @@ Create a Jenkins API token for a dedicated least-privilege account that can read
     export TESTPULSE_JENKINS_ALLOW_BUILD_TRIGGER="true"
     .venv/bin/python -m app dashboard
 
-TESTPULSE_JENKINS_URL can include a Jenkins context path such as https://ci.example.com/jenkins. TESTPULSE_JENKINS_JOB is a Jenkins job name or slash-separated folder/job path. HTTPS is required. If a private CA is used, configure the machine's standard Python TLS trust store; TestPulse does not disable certificate checks.
+TESTPULSE_JENKINS_URL can include a Jenkins context path such as https://ci.example.com/jenkins. TESTPULSE_JENKINS_JOB is a Jenkins job name or slash-separated folder/job path. HTTPS is required except for localhost/loopback HTTP, which is allowed for a Jenkins controller running on the same machine. If a private CA is used, configure the machine's standard Python TLS trust store; TestPulse does not disable certificate checks.
 
 The dashboard's Run button remains disabled unless TESTPULSE_JENKINS_ALLOW_BUILD_TRIGGER=true. When enabled, it queues the configured job; use Refresh status to read the latest result. The token is only sent server-to-server to the configured Jenkins origin. TestPulse rejects Jenkins links and redirects to another origin.
 
@@ -41,9 +41,3 @@ Run TestPulse on a machine that can reach the private Jenkins server, such as yo
 - Manually queues builds; it does not install a Jenkins webhook or automatically rerun a PR.
 - Maven/Selenium builds still run on Jenkins; TestPulse does not copy your Java repository or execute its code locally.
 - Private repository checkout credentials remain configured in Jenkins.
-
-## Jenkins pipeline for TestPulse-AI in MyProjects
-
-Create a Pipeline job using the repository URL https://github.com/Vaibh-git/MyProjects.git, select the branch codex/add-testpulse-ai, and set the Script Path to TestPulse-AI/Jenkinsfile. The pipeline checks out the monorepo, runs the TestPulse Python/Playwright tests from this folder, and publishes reports/junit.xml through the JUnit plugin. It does not run the unrelated Maven projects or their Docker/Ansible deployment pipelines.
-
-The Jenkins agent needs Python 3.11 or newer, network access to install the project requirements and Chromium, and Playwright's browser runtime dependencies. On Windows, the agent must have Python on PATH. For Linux, provision the required Chromium system libraries on the agent before running this job.
