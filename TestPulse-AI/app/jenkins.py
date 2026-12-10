@@ -35,9 +35,9 @@ class JenkinsSettings:
         if not any(values):
             return None
         if not all(values):
-            raise JenkinsIntegrationError(
-                "Configure TESTPULSE_JENKINS_URL, TESTPULSE_JENKINS_JOB, TESTPULSE_JENKINS_USER, and TESTPULSE_JENKINS_API_TOKEN."
-            )
+            required = ("TESTPULSE_JENKINS_URL", "TESTPULSE_JENKINS_JOB", "TESTPULSE_JENKINS_USER", "TESTPULSE_JENKINS_API_TOKEN")
+            missing = ", ".join(name for name, value in zip(required, values) if not value)
+            raise JenkinsIntegrationError(f"Configure these Jenkins settings locally: {missing}.")
         parsed = urlparse(values[0])
         local_http = parsed.scheme == "http" and _is_loopback_host(parsed.hostname)
         if ((parsed.scheme != "https" and not local_http) or not parsed.hostname or parsed.username or parsed.password
