@@ -1,0 +1,56 @@
+pipeline {
+    agent any
+
+    options {
+        timestamps()
+        disableConcurrentBuilds()
+        timeout(time: 30, unit: 'MINUTES')
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Test TestPulse-AI') {
+            steps {
+                dir('TestPulse-AI') {
+                    script {
+                        if (isUnix()) {
+                            sh '''
+                                set -eu
+                                python3 -c "import sys; assert sys.version_info >= (3, 11), 'TestPulse requires Python 3.11 or newer'"
+                                python3 -m venv .venv
+                                .venv/bin/python -m pip install --upgrade pip
+                                .venv/bin/python -m pip install -r requirements.txt
+                                .venv/bin/python -m playwright install chromium
+                                mkdir -p reports
+                                .venv/bin/python -m pytest -q --junitxml=reports/junit.xml
+                            '''
+                        } else {
+                            bat '''
+                                @echo off
+                                python -c "import sys; assert sys.version_info >= (3, 11), 'TestPulse requires Python 3.11 or newer'"
+                                if errorlevel 1 exit /b 1
+                                python -m venv --clear .venv
+                                .venv\Scripts\python.exe -m pip install --upgrade pip
+                                .venv\Scripts\python.exe -m pip install -r requirements.txt
+                                .venv\Scripts\python.exe -m playwright install chromium
+                                if not exist reports mkdir reports
+                                .venv\Scripts\python.exe -m pytest -q --junitxml=reports/junit.xml
+                            '''
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    post {
+        always {
+            junit testResults: 'TestPulse-AI/reports/junit.xml', allowEmptyResults: true
+        }
+    }
+}

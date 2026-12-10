@@ -41,3 +41,9 @@ Run TestPulse on a machine that can reach the private Jenkins server, such as yo
 - Manually queues builds; it does not install a Jenkins webhook or automatically rerun a PR.
 - Maven/Selenium builds still run on Jenkins; TestPulse does not copy your Java repository or execute its code locally.
 - Private repository checkout credentials remain configured in Jenkins.
+
+## Jenkins pipeline for TestPulse-AI in MyProjects
+
+Create a Pipeline job using the repository URL https://github.com/Vaibh-git/MyProjects.git, select the branch codex/add-testpulse-ai, and set the Script Path to TestPulse-AI/Jenkinsfile. The pipeline checks out the monorepo, runs the TestPulse Python/Playwright tests from this folder, and publishes reports/junit.xml through the JUnit plugin. It does not run the unrelated Maven projects or their Docker/Ansible deployment pipelines.
+
+The Jenkins agent needs Python 3.11 or newer, network access to install the project requirements and Chromium, and Playwright's browser runtime dependencies. On Windows, the agent must have Python on PATH. For Linux, provision the required Chromium system libraries on the agent before running this job.
