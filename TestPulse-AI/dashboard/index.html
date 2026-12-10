@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10141c">
+  <title>TestPulse — Quality intelligence</title>
+  <link rel="stylesheet" href="/assets/dashboard.css">
+</head>
+<body>
+  <div class="dashboard-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview"><span class="brand-symbol"><i></i><i></i><i></i><i></i></span><span>test<span>pulse</span></span><sup>AI</sup></a>
+      <div class="sidebar-workspace"><span class="workspace-icon">N</span><span><strong>Northstar Studio</strong><small>LOCAL DEMO WORKSPACE</small></span><span class="workspace-chevron">⌄</span></div>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Workspace navigation">
+        <button class="side-link active" data-view="overview"><span class="side-icon">◫</span> Overview</button>
+        <button class="side-link" data-view="requirements"><span class="side-icon">✳</span> Requirement lab <span class="new-badge">NEW</span></button>
+        <button class="side-link" data-view="runs"><span class="side-icon">▷</span> Test runs</button>
+        <button class="side-link" data-view="investigations"><span class="side-icon">⌕</span> Investigations</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-status"><span class="status-orb"></span><span><strong>Local engine ready</strong><small>Your artifacts stay on this machine</small></span></div>
+        <div class="sidebar-profile"><span class="profile-avatar">TP</span><span><strong>TestPulse Demo</strong><small>Playwright workspace</small></span><button aria-label="Account options">···</button></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="top-header">
+        <div class="breadcrumbs"><span>Workspaces</span><b>/</b><strong>Northstar Studio</strong></div>
+        <div class="header-right"><span class="local-chip"><i></i> LOCAL MODE</span><button class="header-help" id="workflow-link">Demo workflow <span>↗</span></button><span class="header-avatar">TP</span></div>
+      </header>
+      <div id="readonly-banner" class="readonly-banner hidden"><span>◈</span> Hosted preview · curated sample data only · browser execution and AI generation are disabled.</div>
+
+      <div class="page-wrap">
+        <section class="view active" id="view-overview">
+          <div class="page-intro">
+            <div><div class="eyebrow"><span class="eyebrow-dot"></span> QUALITY INTELLIGENCE <span class="eyebrow-slash">/</span> NORTHSTAR STUDIO</div><h1>Build with <span>confidence.</span></h1><p class="intro-copy">Turn product intent into verified behavior. Keep every test and failure connected to the evidence.</p></div>
+            <button class="button button-light" data-go="requirements"><span class="button-spark">✳</span> Start with a requirement <span class="arrow">↗</span></button>
+          </div>
+
+          <div class="hero-card">
+            <div class="hero-content"><div class="hero-kicker"><span class="live-dot"></span> YOUR DEMO WORKSPACE <span class="tiny-separator">·</span> READY TO EXPLORE</div><h2>From first idea<br>to <em>first proof.</em></h2><p>Start with a requirement. TestPulse drafts coverage, runs your Playwright suite, and gives every failure a clear evidence trail.</p><button class="hero-button" data-go="requirements">Explore the workflow <span>→</span></button><div class="hero-footnote"><span class="lock-mark">◈</span> Local-first execution <span class="foot-sep">·</span> Human-reviewed AI drafts</div></div>
+            <div class="hero-visual" aria-hidden="true"><div class="visual-grid"></div><div class="visual-ring ring-outer"></div><div class="visual-ring ring-mid"></div><div class="visual-ring ring-inner"></div><div class="visual-orb"><div class="orb-glow"></div><span>✳</span></div><div class="visual-node node-a"><i></i> REQUIREMENT</div><div class="visual-node node-b"><i></i> TEST DESIGN</div><div class="visual-node node-c"><i></i> EVIDENCE</div><div class="visual-line line-a"></div><div class="visual-line line-b"></div></div>
+            <div class="hero-index"><span>01</span><b>/</b>04</div>
+          </div>
+
+          <div class="metric-grid">
+            <article class="metric-card"><div class="metric-top"><span>LAST DEMO RUN</span><span class="metric-glyph glyph-green">↗</span></div><strong id="metric-run">—</strong><small id="metric-run-note">Run the local activation flow</small><div class="metric-bottom"><span class="metric-line green-line"></span><span>PLAYWRIGHT</span></div></article>
+            <article class="metric-card"><div class="metric-top"><span>CASES IN PREVIEW</span><span class="metric-glyph glyph-violet">✳</span></div><strong id="metric-cases">06</strong><small>Traceable to the sample requirement</small><div class="metric-bottom"><span class="metric-line violet-line"></span><span>REQUIREMENT LAB</span></div></article>
+            <article class="metric-card"><div class="metric-top"><span>FAILURE SIGNAL</span><span class="metric-glyph glyph-coral">⌁</span></div><strong id="metric-failures">—</strong><small id="metric-failure-note">Try the seeded example to inspect evidence</small><div class="metric-bottom"><span class="metric-line coral-line"></span><span>DETERMINISTIC ANALYSIS</span></div></article>
+            <article class="metric-card metric-note"><div class="metric-top"><span>DESIGNED FOR</span><span class="metric-glyph glyph-blue">⌘</span></div><strong>B2B SaaS</strong><small>Signup → workspace → first value</small><div class="metric-bottom"><span class="metric-line blue-line"></span><span>REPRESENTATIVE FLOW</span></div></article>
+          </div>
+
+          <div class="section-heading"><div><div class="eyebrow muted-eyebrow">THE WORKFLOW</div><h2>One connected path</h2></div><span class="sample-label"><span></span> DEMO SCENARIO</span></div>
+          <div class="workflow-grid">
+            <button class="workflow-card" data-go="requirements"><span class="workflow-number">01</span><span class="workflow-icon icon-lilac">✳</span><strong>Define intent</strong><small>Requirement → test plan</small><span class="workflow-arrow">↗</span></button>
+            <div class="workflow-connector">········<span>›</span></div>
+            <button class="workflow-card" data-go="requirements"><span class="workflow-number">02</span><span class="workflow-icon icon-lime">⌘</span><strong>Shape coverage</strong><small>Cases, gaps, assumptions</small><span class="workflow-arrow">↗</span></button>
+            <div class="workflow-connector">········<span>›</span></div>
+            <button class="workflow-card" data-go="runs"><span class="workflow-number">03</span><span class="workflow-icon icon-blue">▷</span><strong>Run the journey</strong><small>Real browser, local app</small><span class="workflow-arrow">↗</span></button>
+            <div class="workflow-connector">········<span>›</span></div>
+            <button class="workflow-card" data-go="investigations"><span class="workflow-number">04</span><span class="workflow-icon icon-coral">⌕</span><strong>Follow evidence</strong><small>Failure → next checks</small><span class="workflow-arrow">↗</span></button>
+          </div>
+
+          <div class="bottom-grid"><article class="surface-card recent-card"><div class="card-head"><div><div class="eyebrow muted-eyebrow">LATEST ACTIVITY</div><h2>Run history</h2></div><button class="quiet-link" data-go="runs">View all <span>→</span></button></div><div id="recent-runs" class="recent-list"><div class="empty-state">Run the local demo to populate this view.</div></div></article><article class="surface-card note-card"><div class="note-icon">✳</div><div class="eyebrow muted-eyebrow">THE DEMO, IN A SENTENCE</div><h2>Help a new team reach first value.</h2><p>A fictional trial signup becomes a workspace, a first project, and an optional teammate invite—with the requirement and browser evidence connected.</p><button class="quiet-link" data-go="requirements">Open the requirement <span>→</span></button></article></div>
+        </section>
+
+        <section class="view" id="view-requirements">
+          <div class="subpage-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> 01 / REQUIREMENT LAB</div><h1>Turn intent into <span>coverage.</span></h1><p>Start with the user outcome. Keep assumptions visible. Make every draft traceable.</p></div><span class="fixture-pill">CURATED DEMO PREVIEW</span></div>
+          <div class="requirement-layout"><article class="surface-card requirement-editor"><div class="editor-top"><span class="editor-file"><span>MD</span> b2b_trial_activation_requirement.md</span><button class="quiet-link" id="reset-requirement">Reset sample ↺</button></div><label for="requirement-input">PRODUCT REQUIREMENT</label><textarea id="requirement-input" spellcheck="false" aria-label="Product requirement"></textarea><details class="context-details"><summary>Application context <span>optional · helps avoid invented selectors</span></summary><textarea id="context-input" aria-label="Application context"></textarea></details><div class="consent-box"><input id="llm-consent" type="checkbox"><label for="llm-consent"><strong>Allow AI processing</strong><small>Sends requirement/context or a public PR patch and test plan to OpenAI. May incur API charges.</small></label><span class="consent-lock">↗</span></div><div class="editor-actions"><button class="button button-primary" id="generate-plan" disabled><span>✳</span> Generate with AI <span class="arrow">→</span></button><span id="llm-status" class="llm-status">Loading local demo preview…</span></div></article><aside class="surface-card quality-rail"><div class="rail-header"><span class="quality-orb">✳</span><div><strong>Quality guardrails</strong><small>Built into every draft</small></div></div><div class="guardrail"><span class="guard-check">✓</span><div><strong>Requirement traceability</strong><p>Every case cites exact source text.</p></div></div><div class="guardrail"><span class="guard-check">✓</span><div><strong>Open questions stay open</strong><p>Missing behavior becomes a question, not a guess.</p></div></div><div class="guardrail"><span class="guard-check">✓</span><div><strong>Review before execution</strong><p>Draft tests are never run or merged automatically.</p></div></div><div class="context-tip"><span>✧</span><p><strong>Pro tip</strong><br>Add real labels, fixtures, roles, and setup steps in the app context to improve automation drafts.</p></div></aside></div>
+          <article class="surface-card pr-review-card"><div class="pr-review-copy"><div class="eyebrow muted-eyebrow">GIT CHANGE IMPACT</div><h2>What does this pull request leave untested?</h2><p>Compare a public GitHub PR with the acceptance criteria and cases above. This is an AI review suggestion; it does not run or verify tests.</p></div><div class="pr-review-controls"><label for="pr-url">PUBLIC GITHUB PULL REQUEST</label><div class="pr-url-row"><input id="pr-url" type="url" placeholder="https://github.com/org/repo/pull/42" autocomplete="url"><button class="button button-primary" id="review-pr" disabled>Review change <span class="arrow">→</span></button></div><small>PR patch and current test plan are sent to OpenAI after you opt in above. Public PRs only; private repository tokens are not requested.</small><div id="pr-review-status" class="llm-status"></div></div></article>
+          <div id="pr-review-content" class="pr-review-results hidden"></div>
+          <div class="section-heading plan-heading"><div><div class="eyebrow muted-eyebrow">REQUIREMENT COVERAGE</div><h2>Acceptance criteria <span id="coverage-count" class="plan-count">06 covered</span></h2></div><button class="button button-quiet" id="download-csv">Export CSV ↓</button></div>
+          <div id="coverage-content" class="coverage-table"></div>
+          <div class="section-heading plan-heading"><div><div class="eyebrow muted-eyebrow">TEST DESIGN</div><h2 id="plan-title">Activation test plan <span class="plan-count">06 cases</span></h2></div><button class="button button-quiet" id="download-plan">Download JSON ↓</button></div>
+          <div id="plan-content" class="plan-cases"></div>
+          <div class="question-strip"><div class="question-mark">?</div><div><strong>Questions are part of the result.</strong><p id="coverage-note">The sample plan highlights which product decisions still need an owner.</p></div></div>
+        </section>
+
+        <section class="view" id="view-runs">
+          <div class="subpage-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> 02 / BROWSER EXECUTION</div><h1>Test the <span>real journey.</span></h1><p>Run the fictional Launchpad app locally with Chromium. No public app or account required.</p></div><span class="fixture-pill"><i></i> LOCAL PLAYWRIGHT</span></div>
+          <div class="run-hero"><div><div class="eyebrow">REPEATABLE DEMO ENVIRONMENT</div><h2>Northstar Studio<br><em>trial activation</em></h2><p>Create workspace → create project → invite teammate. Validation checks cover missing names and malformed email.</p></div><div class="run-orb"><span>▷</span><i></i><i></i><i></i></div></div>
+          <div class="run-actions"><article class="run-action-card"><span class="action-index">RUN / 01</span><div class="action-icon green-action">✓</div><h3>Passing user journey</h3><p>Run the app's onboarding and validation tests. TestPulse records each result.</p><button id="run-passing" class="button button-primary">Run passing demo <span class="arrow">→</span></button></article><article class="run-action-card"><span class="action-index">RUN / 02</span><div class="action-icon coral-action">!</div><h3>Seeded failure sample</h3><p>Run an intentionally failing assertion to show how captured evidence becomes an investigation.</p><button id="run-failure" class="button button-outline">Run seeded failure <span class="arrow">→</span></button><small class="seeded-note">INTENTIONAL FAILURE · NOT A PRODUCT DEFECT</small></article></div>
+          <article class="surface-card jenkins-card"><div class="jenkins-heading"><div><div class="eyebrow muted-eyebrow">PRIVATE CI CONNECTION</div><h2>Run the configured Jenkins job</h2><p>Jenkins builds your Java/Maven suite and TestPulse reads the build result plus published JUnit test reports.</p></div><span id="jenkins-state" class="jenkins-state">CHECKING CONFIGURATION</span></div><div class="jenkins-actions"><button id="jenkins-refresh" class="button button-quiet">Refresh status ↻</button><button id="jenkins-run" class="button button-primary" disabled>Run Jenkins job <span class="arrow">→</span></button></div><div id="jenkins-results" class="jenkins-results"><div class="empty-state">Checking the local Jenkins connection…</div></div><small class="jenkins-setup">Configure <code>TESTPULSE_JENKINS_URL</code>, <code>TESTPULSE_JENKINS_JOB</code>, <code>TESTPULSE_JENKINS_USER</code>, and <code>TESTPULSE_JENKINS_API_TOKEN</code> on this machine, then restart TestPulse. Enable triggering separately with <code>TESTPULSE_JENKINS_ALLOW_BUILD_TRIGGER=true</code> only for a test-only job. The token stays in the server environment and is never sent to the browser. Keep TestPulse bound to localhost when using private Jenkins credentials.</small></article>
+          <div id="run-progress" class="run-progress hidden"><span class="spinner"></span><span><strong id="run-progress-title">Launching Chromium…</strong><small>Running local pytest and writing evidence artifacts.</small></span></div>
+          <div class="section-heading"><div><div class="eyebrow muted-eyebrow">EXECUTION OUTPUT</div><h2>Latest run</h2></div><span id="run-summary-pill" class="sample-label"><span></span> WAITING FOR A RUN</span></div><div id="run-results" class="run-results"><div class="empty-state">Run either demo above to see browser results and captured evidence.</div></div>
+        </section>
+
+        <section class="view" id="view-investigations">
+          <div class="subpage-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> 03 / EVIDENCE REVIEW</div><h1>Understand what <span>failed.</span></h1><p>See the error pattern, source evidence, and the next checks—without pretending the category proves root cause.</p></div><span class="fixture-pill">EVIDENCE FIRST</span></div>
+          <div class="investigation-switch"><button class="investigation-tab active" data-kind="failure">Seeded failure <span>DEMO</span></button><button class="investigation-tab" data-kind="latest">Latest browser run</button><button class="button button-quiet" id="open-full-report">Open Markdown report ↗</button></div>
+          <div id="investigation-content" class="investigation-content"><div class="empty-state">Run the seeded failure to populate this investigation.</div></div>
+        </section>
+        <footer class="dashboard-footer"><span>TESTPULSE · LOCAL DEMO BUILD</span><span>Evidence before explanation <i>✳</i></span><a href="/demo" target="_blank" rel="noopener">Open Launchpad demo app ↗</a></footer>
+      </div>
+    </main>
+  </div>
+  <div id="toast" class="dashboard-toast" role="status" aria-live="polite"></div>
+  <script src="/assets/dashboard.js" defer></script>
+</body>
+</html>

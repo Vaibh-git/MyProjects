@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f4">
+  <title>Launchpad — Workspace setup demo</title>
+  <link rel="stylesheet" href="/demo/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="rail">
+      <a class="brand" href="#" aria-label="Launchpad home">
+        <span class="brand-mark"><span></span><span></span><span></span><span></span></span>
+        <span>launchpad</span>
+      </a>
+      <div class="workspace-switcher">
+        <span class="workspace-avatar">N</span>
+        <span><strong>Your workspace</strong><small>14-day trial preview</small></span>
+        <span class="chevron">⌄</span>
+      </div>
+      <nav aria-label="Main navigation">
+        <p class="nav-label">WORKSPACE</p>
+        <a class="nav-item active" href="#overview"><span>⌂</span> Overview</a>
+        <a class="nav-item" href="#projects"><span>◫</span> Projects <span class="nav-count">1</span></a>
+        <a class="nav-item" href="#team"><span>♧</span> Team</a>
+        <a class="nav-item" href="#settings"><span>⚙</span> Settings</a>
+      </nav>
+      <div class="rail-bottom">
+        <div class="trial-card">
+          <div class="trial-top"><span>TRIAL STATUS</span><span class="trial-dot"></span></div>
+          <strong>14 days left</strong>
+          <div class="trial-track"><span></span></div>
+          <small>Your workspace is ready to explore.</small>
+        </div>
+        <div class="profile-row"><span class="profile-avatar">JD</span><span><strong>Jordan Davis</strong><small>Workspace owner</small></span><span class="more">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>Northstar Studio</span><b>/</b><strong>Overview</strong></div>
+        <div class="top-actions"><span class="demo-pill"><i></i> INTERACTIVE DEMO</span><button class="icon-button" aria-label="Notifications">♧<em></em></button><button class="help-button">Help center ↗</button></div>
+      </header>
+
+      <section class="welcome-row">
+        <div>
+          <div class="eyebrow"><span class="sparkle">✳</span> YOUR TEAM’S HOME BASE</div>
+          <h1 id="welcome-heading">Welcome to your workspace<span class="period">.</span></h1>
+          <p class="welcome-copy">Your team’s best work starts with one small step. Let’s get your workspace ready.</p>
+        </div>
+        <div class="date-chip"><span class="date-icon">◷</span><span>TRIAL ENDS <strong>IN 14 DAYS</strong></span></div>
+      </section>
+
+      <section class="setup-card" aria-labelledby="setup-title">
+        <div class="setup-main">
+          <div class="setup-kicker"><span class="live-pulse"></span> QUICK START <span class="divider">/</span> 3 MIN</div>
+          <h2 id="setup-title">Make this space yours</h2>
+          <p>Complete the essentials to help your team find value faster.</p>
+          <div class="setup-progress"><div class="progress-track"><span id="progress-fill"></span></div><span id="progress-label">0 of 3 complete</span></div>
+          <div class="setup-steps" id="setup-steps">
+            <div class="setup-step" data-step="workspace"><span class="step-check">1</span><span><strong>Create your workspace</strong><small>Give your team a shared home</small></span><span class="step-arrow">→</span></div>
+            <div class="setup-step" data-step="project"><span class="step-check">2</span><span><strong>Start your first project</strong><small>Turn an idea into momentum</small></span><span class="step-arrow">→</span></div>
+            <div class="setup-step optional" data-step="invite"><span class="step-check">3</span><span><strong>Bring in a teammate</strong><small>Good work gets better together</small></span><span class="optional-tag">OPTIONAL</span></div>
+          </div>
+        </div>
+        <div class="setup-art" aria-hidden="true">
+          <div class="orb orb-one"></div><div class="orb orb-two"></div>
+          <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+          <div class="art-core"><span class="core-symbol">✳</span><span class="core-caption">A CLEAR<br>PLACE TO BEGIN</span></div>
+          <div class="art-label label-top"><i></i> YOUR WORKSPACE</div><div class="art-label label-bottom">BUILT FOR MOMENTUM <span>↗</span></div>
+        </div>
+      </section>
+
+      <section class="lower-grid">
+        <article class="panel project-panel" id="projects">
+          <div class="panel-heading"><div><div class="eyebrow muted">YOUR SPACE</div><h2>Projects</h2></div><button class="text-button" id="add-project">＋ New project</button></div>
+          <div class="project-empty" id="project-empty"><div class="empty-icon">◫</div><strong>Your first project starts here</strong><p>Create a project to keep plans, files, and updates together.</p><button class="primary-button" id="create-first-project">Create a project <span>→</span></button></div>
+          <div class="project-list hidden" id="project-list"></div>
+        </article>
+        <article class="panel team-panel" id="team">
+          <div class="panel-heading"><div><div class="eyebrow muted">BETTER TOGETHER</div><h2>Your team</h2></div><span class="member-count" id="member-count">1 member</span></div>
+      <div class="owner-row"><span class="person-avatar owner-avatar">JD</span><span><strong>Workspace owner</strong><small>You · Owner</small></span><span class="owner-badge">OWNER</span></div>
+          <div class="invite-callout"><div class="invite-icon">＋</div><div><strong>Bring your team in when you’re ready</strong><p>Inviting is optional. You can explore the workspace on your own first.</p></div></div>
+          <button class="secondary-button" id="invite-teammate">Invite a teammate <span>→</span></button>
+        </article>
+      </section>
+
+      <footer class="app-footer"><span>LAUNCHPAD · PRODUCT PREVIEW</span><span>Thoughtful work, together. <b>✳</b></span></footer>
+    </main>
+  </div>
+
+  <dialog class="modal" id="workspace-modal">
+    <form method="dialog" id="workspace-form" novalidate>
+      <button class="modal-close" aria-label="Close">×</button>
+      <div class="modal-icon">✳</div><div class="eyebrow muted">LET’S SET YOU UP</div><h2>Create your workspace</h2><p>A shared home for your team’s projects and ideas.</p>
+      <label for="workspace-name">Workspace name</label><input id="workspace-name" name="workspace" placeholder="e.g. Northstar Studio" required>
+      <label for="owner-email">Work email</label><input id="owner-email" name="email" type="email" placeholder="you@company.com" required>
+      <div class="form-error" id="workspace-error" role="alert"></div>
+      <button class="primary-button full-button" type="submit">Create workspace <span>→</span></button>
+      <small class="modal-footnote">No credit card required · 14-day product preview</small>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="project-modal">
+    <form method="dialog" id="project-form" novalidate>
+      <button class="modal-close" aria-label="Close">×</button>
+      <div class="modal-icon violet">◫</div><div class="eyebrow muted">FIRST THINGS FIRST</div><h2>Start a project</h2><p>Give your team something concrete to work on.</p>
+      <label for="project-name">Project name</label><input id="project-name" name="project" placeholder="e.g. Website refresh" required>
+      <label for="project-type">Project type</label><select id="project-type" name="type"><option>Product launch</option><option>Team initiative</option><option>Customer onboarding</option><option>Other</option></select>
+      <div class="form-error" id="project-error" role="alert"></div>
+      <button class="primary-button full-button" type="submit">Create project <span>→</span></button>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="invite-modal">
+    <form method="dialog" id="invite-form" novalidate>
+      <button class="modal-close" aria-label="Close">×</button>
+      <div class="modal-icon coral">↗</div><div class="eyebrow muted">MAKE IT A TEAM EFFORT</div><h2>Invite a teammate</h2><p>They’ll receive an invitation to join your workspace.</p>
+      <label for="teammate-email">Teammate email</label><input id="teammate-email" name="invite" type="email" placeholder="teammate@company.com" required>
+      <label for="role-select">Role</label><select id="role-select" name="role"><option>Member</option><option>Admin</option></select>
+      <div class="form-error" id="invite-error" role="alert"></div>
+      <button class="primary-button full-button" type="submit">Send invite <span>→</span></button>
+      <small class="modal-footnote">Demo only · No email will be sent</small>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"><span>✓</span><strong id="toast-message"></strong></div>
+  <script src="/demo/app.js" defer></script>
+</body>
+</html>

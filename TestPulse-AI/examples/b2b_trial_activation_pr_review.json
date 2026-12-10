@@ -1,0 +1,20 @@
+{
+  "pull_request": "SAMPLE · acme/northstar#128",
+  "sample": true,
+  "review": {
+    "summary": "The invitation-role change may affect the teammate invite journey. Existing cases cover sending an invite, but do not verify the selected role is applied to the invited teammate.",
+    "risk_level": "medium",
+    "changed_files": [
+      {
+        "path": "demo_app/app.py",
+        "change_summary": "The sample change applies the selected role when creating a teammate invitation.",
+        "criterion_ids": ["AC-004"],
+        "case_ids": ["ACT-004"],
+        "suggested_tests": [
+          "Select each supported role, send an invitation, and verify the pending invitation displays the selected role."
+        ]
+      }
+    ],
+    "unmapped_criteria": ["AC-004"]
+  }
+}

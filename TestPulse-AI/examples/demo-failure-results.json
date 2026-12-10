@@ -1,0 +1,24 @@
+{
+  "tool": "TestPulse",
+  "schema_version": "1.0",
+  "summary": {
+    "total": 1,
+    "passed": 0,
+    "failed": 1,
+    "skipped": 0
+  },
+  "tests": [
+    {
+      "test_name": "test_seeded_assertion_failure",
+      "test_file": "examples/demo_failures/test_seeded_failure.py",
+      "node_id": "examples/demo_failures/test_seeded_failure.py::test_seeded_assertion_failure",
+      "status": "failed",
+      "failure_phase": "call",
+      "error_message": "seeded demo assertion\nassert 'workspace-ready' == 'workspace-pending'\n  \n  - workspace-pending\n  ?           ^ ^ ^^^\n  + workspace-ready\n  ?           ^ ^ ^",
+      "stack_trace": "def test_seeded_assertion_failure() -> None:\n>       assert \"workspace-ready\" == \"workspace-pending\", \"seeded demo assertion\"\nE       AssertionError: seeded demo assertion\nE       assert 'workspace-ready' == 'workspace-pending'\nE         \nE         - workspace-pending\nE         ?           ^ ^ ^^^\nE         + workspace-ready\nE         ?           ^ ^ ^\n\nexamples/demo_failures/test_seeded_failure.py:5: AssertionError",
+      "duration_seconds": 0.008298,
+      "retry": 0,
+      "attachments": []
+    }
+  ]
+}

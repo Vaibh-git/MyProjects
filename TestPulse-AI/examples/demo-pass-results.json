@@ -1,0 +1,48 @@
+{
+  "tool": "TestPulse",
+  "schema_version": "1.0",
+  "summary": {
+    "total": 3,
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0
+  },
+  "tests": [
+    {
+      "test_name": "test_workspace_trial_activation_flow[chromium]",
+      "test_file": "tests/test_saas_onboarding.py",
+      "node_id": "tests/test_saas_onboarding.py::test_workspace_trial_activation_flow[chromium]",
+      "status": "passed",
+      "failure_phase": null,
+      "error_message": null,
+      "stack_trace": null,
+      "duration_seconds": 1.082666,
+      "retry": 0,
+      "attachments": []
+    },
+    {
+      "test_name": "test_workspace_name_is_required[chromium]",
+      "test_file": "tests/test_saas_onboarding.py",
+      "node_id": "tests/test_saas_onboarding.py::test_workspace_name_is_required[chromium]",
+      "status": "passed",
+      "failure_phase": null,
+      "error_message": null,
+      "stack_trace": null,
+      "duration_seconds": 0.765528,
+      "retry": 0,
+      "attachments": []
+    },
+    {
+      "test_name": "test_invalid_invite_email_is_rejected[chromium]",
+      "test_file": "tests/test_saas_onboarding.py",
+      "node_id": "tests/test_saas_onboarding.py::test_invalid_invite_email_is_rejected[chromium]",
+      "status": "passed",
+      "failure_phase": null,
+      "error_message": null,
+      "stack_trace": null,
+      "duration_seconds": 0.803635,
+      "retry": 0,
+      "attachments": []
+    }
+  ]
+}
