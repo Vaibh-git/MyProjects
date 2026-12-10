@@ -35,11 +35,11 @@ pipeline {
                                 python -c "import sys; assert sys.version_info >= (3, 11), 'TestPulse requires Python 3.11 or newer'"
                                 if errorlevel 1 exit /b 1
                                 python -m venv --clear .venv
-                                .venv\Scripts\python.exe -m pip install --upgrade pip
-                                .venv\Scripts\python.exe -m pip install -r requirements.txt
-                                .venv\Scripts\python.exe -m playwright install chromium
+                                .venv/Scripts/python.exe -m pip install --upgrade pip
+                                .venv/Scripts/python.exe -m pip install -r requirements.txt
+                                .venv/Scripts/python.exe -m playwright install chromium
                                 if not exist reports mkdir reports
-                                .venv\Scripts\python.exe -m pytest -q --junitxml=reports/junit.xml
+                                .venv/Scripts/python.exe -m pytest -q --junitxml=reports/junit.xml
                             '''
                         }
                     }
