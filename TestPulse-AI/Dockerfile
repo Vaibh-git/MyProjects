@@ -4,7 +4,6 @@ WORKDIR /opt/testpulse
 
 COPY app ./app
 COPY dashboard ./dashboard
-COPY demo_app ./demo_app
 
 ENV PORT=8080
 EXPOSE 8080

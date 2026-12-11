@@ -72,7 +72,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
             )
             self._send_bytes(200, workflow.read_bytes(), "text/markdown; charset=utf-8")
             return
-        static_path = _static_file(route.path)
+        static_path = _static_file(route.path, getattr(self.server, "public_demo", False))
         if static_path is None or not static_path.is_file():
             self._send_json(404, {"error": "Not found"})
             return
@@ -339,15 +339,16 @@ def _test_row(test, report: TestRunReport) -> dict:
     return row
 
 
-def _static_file(request_path: str) -> Path | None:
+def _static_file(request_path: str, public_demo: bool = False) -> Path | None:
     if request_path in {"/", "/index.html"}:
         return PROJECT_ROOT / "dashboard/index.html"
     if request_path.startswith("/assets/"):
         candidate = (PROJECT_ROOT / "dashboard/assets" / request_path.removeprefix("/assets/")).resolve()
         return candidate if candidate.is_relative_to(PROJECT_ROOT / "dashboard/assets") else None
+    demo_root = PROJECT_ROOT / "dashboard/launchpad" if public_demo else PROJECT_ROOT / "demo_app"
     if request_path == "/demo" or request_path == "/demo/":
-        return PROJECT_ROOT / "demo_app/index.html"
+        return demo_root / "index.html"
     if request_path.startswith("/demo/"):
-        candidate = (PROJECT_ROOT / "demo_app" / request_path.removeprefix("/demo/")).resolve()
-        return candidate if candidate.is_relative_to(PROJECT_ROOT / "demo_app") else None
+        candidate = (demo_root / request_path.removeprefix("/demo/")).resolve()
+        return candidate if candidate.is_relative_to(demo_root) else None
     return None
