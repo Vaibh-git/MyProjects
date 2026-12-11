@@ -1,0 +1,250 @@
+{
+  "requirement_summary": "A new B2B SaaS customer should reach an initial workspace and project state, with teammate invitation available but optional.",
+  "clarifying_questions": [
+    "What are the allowed workspace-name length and character rules?",
+    "Which role permissions distinguish Member from Admin?",
+    "What should the user see after an invitation is sent?"
+  ],
+  "coverage_gaps": [
+    "Trial activation and invitation are represented in the demo app only; billing and real email delivery are out of scope."
+  ],
+  "cases": [
+    {
+      "case_id": "ACT-001",
+      "title": "Create a workspace with a work email",
+      "category": "functional",
+      "priority": "P1",
+      "requirement_evidence": [
+        "A user can create a workspace by entering a workspace name and work email."
+      ],
+      "preconditions": [
+        "The visitor is on the workspace setup screen."
+      ],
+      "steps": [
+        "Enter a workspace name.",
+        "Enter a valid work email.",
+        "Select Create workspace."
+      ],
+      "expected_results": [
+        "The workspace is created and the onboarding checklist marks the workspace step complete."
+      ],
+      "assumptions": [
+        "The work email is only syntactically validated in this demo."
+      ],
+      "automation_outline": [
+        "Use accessible labels to fill the workspace name and email.",
+        "Submit and assert the workspace welcome heading."
+      ],
+      "automation_blockers": [],
+      "playwright_draft": "",
+      "criterion_ids": [
+        "AC-001"
+      ]
+    },
+    {
+      "case_id": "ACT-002",
+      "title": "Require a workspace name",
+      "category": "negative",
+      "priority": "P1",
+      "requirement_evidence": [
+        "A workspace name is required. If it is missing, the workspace is not created and the user sees a clear validation message."
+      ],
+      "preconditions": [
+        "The visitor is on the workspace setup screen."
+      ],
+      "steps": [
+        "Leave the workspace name empty.",
+        "Enter a valid work email.",
+        "Select Create workspace."
+      ],
+      "expected_results": [
+        "A validation message is shown.",
+        "The workspace is not created."
+      ],
+      "assumptions": [],
+      "automation_outline": [
+        "Submit the workspace form without a name.",
+        "Assert the validation message and unchanged page state."
+      ],
+      "automation_blockers": [],
+      "playwright_draft": "",
+      "criterion_ids": [
+        "AC-002"
+      ]
+    },
+    {
+      "case_id": "ACT-003",
+      "title": "Create a first project and advance onboarding",
+      "category": "functional",
+      "priority": "P1",
+      "requirement_evidence": [
+        "After workspace creation, the user can create a project. The project appears in the workspace and the setup checklist advances."
+      ],
+      "preconditions": [
+        "A workspace has been created."
+      ],
+      "steps": [
+        "Enter a project name.",
+        "Select Create project."
+      ],
+      "expected_results": [
+        "The new project appears in the workspace.",
+        "The project step is marked complete."
+      ],
+      "assumptions": [],
+      "automation_outline": [
+        "Create a project through the visible project form.",
+        "Assert the project card and checklist state."
+      ],
+      "automation_blockers": [],
+      "playwright_draft": "",
+      "criterion_ids": [
+        "AC-003"
+      ]
+    },
+    {
+      "case_id": "ACT-004",
+      "title": "Invite a teammate with a selected role",
+      "category": "functional",
+      "priority": "P2",
+      "requirement_evidence": [
+        "A user can invite a teammate by email and choose a role. The invitation is shown as pending and the setup checklist advances."
+      ],
+      "preconditions": [
+        "A workspace has been created."
+      ],
+      "steps": [
+        "Enter a valid teammate email.",
+        "Choose Member or Admin.",
+        "Select Send invite."
+      ],
+      "expected_results": [
+        "An invitation is shown as pending with the selected role.",
+        "The invite step is marked complete."
+      ],
+      "assumptions": [
+        "The demo records an invitation locally and does not send real email."
+      ],
+      "automation_outline": [
+        "Use a synthetic email address.",
+        "Select the role and assert the pending invite state."
+      ],
+      "automation_blockers": [],
+      "playwright_draft": "",
+      "criterion_ids": [
+        "AC-004"
+      ]
+    },
+    {
+      "case_id": "ACT-005",
+      "title": "Reject an invalid teammate email",
+      "category": "negative",
+      "priority": "P1",
+      "requirement_evidence": [
+        "An invalid teammate email is rejected with a clear message, and no invitation is created."
+      ],
+      "preconditions": [
+        "A workspace has been created."
+      ],
+      "steps": [
+        "Enter an invalid teammate email.",
+        "Select Send invite."
+      ],
+      "expected_results": [
+        "A clear validation message appears.",
+        "No invitation is added to the workspace."
+      ],
+      "assumptions": [],
+      "automation_outline": [
+        "Submit a malformed synthetic email address.",
+        "Assert the validation message and unchanged member count."
+      ],
+      "automation_blockers": [],
+      "playwright_draft": "",
+      "criterion_ids": [
+        "AC-005"
+      ]
+    },
+    {
+      "case_id": "ACT-006",
+      "title": "Allow workspace setup without an invite",
+      "category": "functional",
+      "priority": "P2",
+      "requirement_evidence": [
+        "The user can finish onboarding without inviting a teammate; the invite is encouraged but optional."
+      ],
+      "preconditions": [
+        "The workspace and first project are created."
+      ],
+      "steps": [
+        "Do not send a teammate invite."
+      ],
+      "expected_results": [
+        "The workspace and project remain usable.",
+        "The invite step remains optional."
+      ],
+      "assumptions": [],
+      "automation_outline": [
+        "Complete workspace and project setup without opening the invite flow.",
+        "Assert the invite step is marked optional."
+      ],
+      "automation_blockers": [
+        "The requirement does not define the exact post-onboarding destination."
+      ],
+      "playwright_draft": "",
+      "criterion_ids": [
+        "AC-006"
+      ]
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "criterion_id": "AC-001",
+      "text": "A user can create a workspace by entering a workspace name and work email.",
+      "status": "covered",
+      "covered_by": [
+        "ACT-001"
+      ]
+    },
+    {
+      "criterion_id": "AC-002",
+      "text": "A workspace name is required. If it is missing, the workspace is not created and the user sees a clear validation message.",
+      "status": "covered",
+      "covered_by": [
+        "ACT-002"
+      ]
+    },
+    {
+      "criterion_id": "AC-003",
+      "text": "After workspace creation, the user can create a project. The project appears in the workspace and the setup checklist advances.",
+      "status": "covered",
+      "covered_by": [
+        "ACT-003"
+      ]
+    },
+    {
+      "criterion_id": "AC-004",
+      "text": "A user can invite a teammate by email and choose a role. The invitation is shown as pending and the setup checklist advances.",
+      "status": "covered",
+      "covered_by": [
+        "ACT-004"
+      ]
+    },
+    {
+      "criterion_id": "AC-005",
+      "text": "An invalid teammate email is rejected with a clear message, and no invitation is created.",
+      "status": "covered",
+      "covered_by": [
+        "ACT-005"
+      ]
+    },
+    {
+      "criterion_id": "AC-006",
+      "text": "The user can finish onboarding without inviting a teammate; the invite is encouraged but optional.",
+      "status": "covered",
+      "covered_by": [
+        "ACT-006"
+      ]
+    }
+  ]
+}

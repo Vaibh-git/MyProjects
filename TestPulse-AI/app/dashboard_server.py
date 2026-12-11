@@ -26,6 +26,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 _RUN_LOCK = threading.Lock()
 _PASS_REPORT = "artifacts/results.json"
 _FAILURE_REPORT = "artifacts/demo-failure-results.json"
+_PUBLIC_SAMPLE_DIR = PROJECT_ROOT / "dashboard" / "data"
 
 
 class DashboardHandler(BaseHTTPRequestHandler):
@@ -45,8 +46,8 @@ class DashboardHandler(BaseHTTPRequestHandler):
             params = parse_qs(route.query)
             kind = params.get("kind", ["latest"])[0]
             if getattr(self.server, "public_demo", False):
-                sample_path = PROJECT_ROOT / (
-                    "examples/demo-failure-results.json" if kind == "failure" else "examples/demo-pass-results.json"
+                sample_path = _PUBLIC_SAMPLE_DIR / (
+                    "demo-failure-results.json" if kind == "failure" else "demo-pass-results.json"
                 )
                 try:
                     markdown = generate_markdown(parse_report(sample_path))
@@ -64,7 +65,11 @@ class DashboardHandler(BaseHTTPRequestHandler):
             self._send_bytes(200, report_path.read_bytes(), "text/markdown; charset=utf-8")
             return
         if route.path == "/workflow":
-            workflow = PROJECT_ROOT / "examples/demo_workflow.md"
+            workflow = (
+                _PUBLIC_SAMPLE_DIR / "demo_workflow.md"
+                if getattr(self.server, "public_demo", False)
+                else PROJECT_ROOT / "examples/demo_workflow.md"
+            )
             self._send_bytes(200, workflow.read_bytes(), "text/markdown; charset=utf-8")
             return
         static_path = _static_file(route.path)
@@ -281,12 +286,13 @@ def run_dashboard(port: int = 8765, host: str = "127.0.0.1", public_demo: bool =
 
 
 def _dashboard_state(public_demo: bool = False) -> dict:
-    requirement = (PROJECT_ROOT / "examples/b2b_trial_activation_requirement.md").read_text(encoding="utf-8")
-    context = (PROJECT_ROOT / "examples/b2b_trial_activation_context.md").read_text(encoding="utf-8")
-    sample_plan = json.loads((PROJECT_ROOT / "examples/b2b_trial_activation_plan.json").read_text(encoding="utf-8"))
+    sample_dir = _PUBLIC_SAMPLE_DIR if public_demo else PROJECT_ROOT / "examples"
+    requirement = (sample_dir / "b2b_trial_activation_requirement.md").read_text(encoding="utf-8")
+    context = (sample_dir / "b2b_trial_activation_context.md").read_text(encoding="utf-8")
+    sample_plan = json.loads((sample_dir / "b2b_trial_activation_plan.json").read_text(encoding="utf-8"))
     if public_demo:
-        latest = _read_report(PROJECT_ROOT / "examples/demo-pass-results.json")
-        failure = _read_report(PROJECT_ROOT / "examples/demo-failure-results.json")
+        latest = _read_report(sample_dir / "demo-pass-results.json")
+        failure = _read_report(sample_dir / "demo-failure-results.json")
     else:
         latest = _read_report(PROJECT_ROOT / _PASS_REPORT)
         failure = _read_report(PROJECT_ROOT / _FAILURE_REPORT)
@@ -295,7 +301,7 @@ def _dashboard_state(public_demo: bool = False) -> dict:
         "requirement": requirement,
         "context": context,
         "sample_plan": sample_plan,
-        "sample_pr_review": json.loads((PROJECT_ROOT / "examples/b2b_trial_activation_pr_review.json").read_text(encoding="utf-8")),
+        "sample_pr_review": json.loads((sample_dir / "b2b_trial_activation_pr_review.json").read_text(encoding="utf-8")),
         "latest_run": latest,
         "failure_run": failure,
         "llm_ready": not public_demo and bool(os.environ.get("OPENAI_API_KEY")) and importlib.util.find_spec("openai") is not None,
