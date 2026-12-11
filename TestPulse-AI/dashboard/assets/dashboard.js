@@ -3,6 +3,8 @@
     requirement: "",
     context: "",
     plan: null,
+    samplePlan: null,
+    samplePrReview: null,
     latestRun: null,
     failureRun: null,
     llmReady: false,
@@ -200,15 +202,22 @@
     if (button.disabled) return;
     button.disabled = true;
     $("#run-progress").classList.remove("hidden");
-    $("#run-progress-title").textContent = scenario === "pass" ? "Launching local Chromium…" : "Running the seeded failure…";
+    $("#run-progress-title").textContent = appState.readOnly
+      ? scenario === "pass" ? "Loading curated passing report…" : "Loading seeded failure evidence…"
+      : scenario === "pass" ? "Launching local Chromium…" : "Running the seeded failure…";
     try {
-      const result = await postJson("/api/run-demo", { scenario });
+      const result = appState.readOnly
+        ? scenario === "pass" ? appState.latestRun : appState.failureRun
+        : await postJson("/api/run-demo", { scenario });
+      if (!result) throw new Error("The sample report is unavailable. Refresh the page and try again.");
       if (scenario === "pass") appState.latestRun = result;
       else appState.failureRun = result;
       renderRunResults(result, scenario);
       renderMetrics();
-      if (scenario === "failure") renderInvestigation("failure");
-      showToast(scenario === "failure" ? "Seeded assertion captured. That expected failure is ready to inspect." : "The local SaaS onboarding suite finished.");
+      renderInvestigation(scenario === "failure" ? "failure" : "latest");
+      showToast(appState.readOnly
+        ? "Curated sample loaded. No browser tests were executed."
+        : scenario === "failure" ? "Seeded assertion captured. That expected failure is ready to inspect." : "The local SaaS onboarding suite finished.");
     } catch (error) {
       showToast(error.message, true);
     } finally {
@@ -218,6 +227,14 @@
   }
 
   async function reviewPullRequest() {
+    if (appState.readOnly) {
+      if (!appState.samplePrReview) return showToast("The sample PR impact review is unavailable.", true);
+      appState.prReview = appState.samplePrReview;
+      renderPullRequestReview(appState.samplePrReview);
+      $("#pr-review-status").textContent = "Curated sample impact · no live pull request was fetched.";
+      showToast("Loaded the sample PR impact review. No external request was made.");
+      return;
+    }
     if (!appState.plan) return showToast("Load or generate a test plan first.", true);
     const button = $("#review-pr");
     button.disabled = true;
@@ -246,6 +263,14 @@
   }
 
   async function generatePlan() {
+    if (appState.readOnly) {
+      if (!appState.samplePlan) return showToast("The sample test plan is unavailable.", true);
+      renderPlan(appState.samplePlan);
+      $("#llm-status").textContent = "Curated sample plan loaded · no AI request was made.";
+      $("#plan-content").scrollIntoView({ behavior: "smooth", block: "start" });
+      showToast("Loaded the curated test plan. No AI request was made.");
+      return;
+    }
     if (!$("#llm-consent").checked) return showToast("Confirm external processing before generating with AI.", true);
     $("#generate-plan").disabled = true;
     $("#llm-status").textContent = "Drafting traceable cases…";
@@ -307,6 +332,8 @@
       const data = await response.json();
       appState.requirement = data.requirement;
       appState.context = data.context;
+      appState.samplePlan = data.sample_plan;
+      appState.samplePrReview = data.sample_pr_review;
       appState.llmReady = data.llm_ready;
       appState.latestRun = data.latest_run;
       appState.failureRun = data.failure_run;
@@ -318,23 +345,42 @@
         $("#readonly-banner").classList.remove("hidden");
         $(".sidebar-status strong").textContent = "Sample preview ready";
         $(".sidebar-status small").textContent = "Curated demo data only";
-        $("#run-passing").disabled = true;
-        $("#run-failure").disabled = true;
+        $("#run-passing").innerHTML = "View passing sample <span class=\"arrow\">→</span>";
+        $("#run-failure").innerHTML = "View failure sample <span class=\"arrow\">→</span>";
+        $("#generate-plan").disabled = false;
+        $("#generate-plan").innerHTML = "View sample plan <span class=\"arrow\">→</span>";
+        $("#review-pr").disabled = false;
+        $("#review-pr").innerHTML = "View sample impact <span class=\"arrow\">→</span>";
+        $("#requirement-input").readOnly = true;
+        $("#context-input").readOnly = true;
+        $("#pr-url").disabled = true;
+        $("#pr-url").placeholder = "Live PR review is disabled in this preview";
+        $("#llm-consent").nextElementSibling.querySelector("small").textContent = "Live AI requests are disabled in this public preview. Explore the curated sample plan instead.";
+        $("#review-pr").closest(".pr-review-controls").querySelector("small").textContent = "The sample impact review is included below. Live pull requests and AI requests are disabled in this preview.";
+        $(".jenkins-heading h2").textContent = "Private CI connection unavailable in this preview";
+        $(".jenkins-setup").textContent = "This public preview does not connect to Jenkins. Keep Jenkins credentials on a trusted private TestPulse instance.";
         $("#llm-consent").disabled = true;
-        $("#llm-status").textContent = "Hosted preview is read-only. Run tests and AI drafts locally.";
+        $("#llm-status").textContent = "Hosted preview uses curated samples. Live test execution and AI requests are disabled.";
+        $("#view-runs .subpage-heading h1").innerHTML = "Explore the <span>demo results.</span>";
+        $("#view-runs .subpage-heading p").textContent = "Switch between curated passing and seeded-failure reports. No browser tests run in this hosted preview.";
+        $("#run-progress small").textContent = "Loading curated sample reports; no tests are being executed.";
       }
       renderPlan(data.sample_plan);
       if (data.sample_pr_review) renderPullRequestReview(data.sample_pr_review);
       renderMetrics();
       await loadJenkinsStatus();
-      if (data.llm_ready) {
+      if (data.read_only) {
+        $("#llm-status").textContent = "Curated sample plan available · live AI requests are disabled.";
+      } else if (data.llm_ready) {
         $("#llm-status").textContent = "AI ready · request only after you opt in above.";
       } else {
         const reason = data.llm_key_present ? "Install requirements-llm.txt to enable AI." : "Sample plan works offline. Configure API key + optional SDK for AI.";
         $("#llm-status").textContent = reason;
       }
-      $("#generate-plan").disabled = true;
-      $("#review-pr").disabled = true;
+      if (!appState.readOnly) {
+        $("#generate-plan").disabled = true;
+        $("#review-pr").disabled = true;
+      }
       if (appState.failureRun) renderInvestigation("failure");
       else if (appState.latestRun) renderInvestigation("latest");
     } catch (error) {
